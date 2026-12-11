@@ -301,6 +301,7 @@ jobs:
           CFLAGS: -Wno-unknown-warning-option
           CXXFLAGS: -Wno-unknown-warning-option
         run: |
+          find "$HOME/.pub-cache" -path "*/flutter_inappwebview_linux*/linux/CMakeLists.txt" -exec sed -i 's/-Wno-deprecated-literal-operator//g' {} + || true
           flutter build linux --release
           cd build/linux/x64/release
           mkdir -p bundle/lib
